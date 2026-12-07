@@ -35,19 +35,12 @@ After that's been done, your Stylus extension should automatically obtain and ap
 
 ### Specific Improvements
 
-- Card titles are no longer truncated!
-- Removes on-hover card title tool tips. (No longer needed now that titles aren't truncated!)
-- Also removes on-hover tool tips for card Epic labels, and card IDs. 
+(As of the Jira Kanban redesign rolled out by Atlassian in early December 2026)
+
+- Card titles are no longer truncated! (No mouse hover needed!)
 - Uses the full card width when displaying card titles.
-- Moves each card's `...` on-hover button to the bottom-center (to reduce obscuring of other card elements).
-- Moves to behind the cards the column overlays (introduced ~June 2025) that prevent setting the order of card position in the destination column during card drag-drop.
-- Slightly increases card and column width.
-- Reduces unneeded vertical whitespace in the top header portion of the board.
-- Increases the column header font size.
-- Slightly reduces vertical whitespace in the column header row.
-- Replaces the default green "Task" card type icon (which looks very similar to the green "Story" card type icon) with an orange square icon.
-- Displays due dates in red.
-- Corrects style degradations from the rendering of the on-hover inline card title edit icon (introduced ~October 2025)
+- Reduces unneeded vertical whitespace in the top header portions of the board.
+- Hides the vertical scroll bars in each Jira column when "Scrolling" is set to "Within columns" in the board's View Settings. (Scrolling can still be done via the mouse wheel.)
 
 ### How To Contribute
 
