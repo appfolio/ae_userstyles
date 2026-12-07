@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           ae_jira_kanban
 @namespace      github.com/openstyles/stylus
-@version        1.0.14
+@version        1.0.15
 @description    Make the Jira Kanban board more pleasant to use
 @author         ae_jira_kanban Team
 @homepageURL    https://github.com/appfolio/ae_userstyles
@@ -9,82 +9,45 @@
 
 
 @-moz-document domain("atlassian.net") {
-    /* Board title row with board name, top-right nav buttons - Reduce vertical whitespace */
-    .css-13b9nd5 {
-        margin-bottom: -18px;
-    }
-
-    /* Top nav row with search field, participant icons, "Epic" and other dropdowns - Reduce vertical whitespace */
-    div[data-testid="software-board.header.controls-bar"] {
-        margin-bottom: -10px;
-    }
-
-    /* Column header row div - Reduce vertical whitespace */
-    [data-testid="platform-board-kit.common.ui.column-header.header.column-header-container"]     {
-        height: 20px;
-    }
-
-    /* Fix taller characters (e.g. certain emoji) in column header row being slightly truncated vertically */
-    [data-testid="platform-board-kit.common.ui.column-header.header.column-header-container"] > div {
-        padding-top: 14px;
-    }
-    [data-testid="platform-board-kit.common.ui.column-header.editable-title.inline-edit-part-wrapper"] {
+    /* Board blue top nav with search field - Reduce vertical whitespace */
+    #jira-page-layout-top-nav {
         height: 40px;
     }
-    [data-testid="platform-board-kit.common.ui.column-header.editable-title.column-title.column-title"] {
-        height: 30px;
-    }
-    [data-testid="platform-board-kit.common.ui.column-header.editable-title.column-title.column-name"] {
-        padding-top: 2px;
-        padding-bottom: 4px;
-    }
-
-    /* Column headers - Increase font size/weight */
-    h2.__board-test-hook__column-title {
-        font-weight: 600;
-        font-size: 15px;
-    }
-
-    /* Column header div - Increase card and column width */
-    div[data-component-selector="platform-board-kit.ui.column.draggable-column"] {
-        min-width: 290px;
-        margin-right: 8px;
-    }
-
-    /* Card title text spans (prior to first user mouse hover */
-    ._36D0JM7LI7 {
-        -webkit-line-clamp: 7; /* Discontinue truncation of card titles (<= 7 lines) */
-    }
-
-    /* Card title text spans (after first user mouse hover) */
-    span[data-testid="issue-field-single-line-text-readview-card.ui.single-line-text.container.box"] {
-        -webkit-line-clamp: 7; /* Discontinue truncation of card titles (<= 7 lines) */
-    }
-
-    /* Card Epic labels (with colored background, below the card title text) */
-    .css-1qyv5a ._1reo15vq {
-        pointer-events: none; /* Card Epic label tool tips: remove */
-    }
-
-    /* Card "..." on-hover button - Move to bottom-center of card (to avoid obscuring other card elements on hover) */
-    [data-testid="platform-card.ui.card.actions-section"] {
-        top: initial;
-        right: 123px;
-        bottom: 5px;
-    }
-
-    /* Card title on-hover tool tips: remove. (Unneeded now that we're preventing truncation of card titles!) */
-    ._0adFHsVa5s {
-        pointer-events: none; 
-    }
-    /* Re-enable click events on the inline edit button, after they were suppressed by the above rule on an ancestor element */
-    [data-testid="issue-field-single-line-text-readview-card.ui.single-line-text.container.icon-button"] {
-        pointer-events: auto;
+    
+    /* Board topmost title row with board name - Reduce vertical whitespace */
+    #ak-project-view-navigation > div {
+        min-height: 0px;
+        padding-top: 0px; 
     }
     
-    /* Move the drag-drop column overlays (introduced ~June 2025) that would prevent position ordering in the destination column to behind the cards */
-    div[data-component-selector="platform-board-kit.ui.column.column-transition-zones-container.outer-transition-container"] {
-        opacity: 0.5; 
-        z-index: 0;
+    /* Top nav row with participant icons, "Custom filters" button - Reduce vertical whitespace */
+    ._46hvQmkG2W {
+        padding-block-start: 5px;
+    }
+    
+    /* Main cards area - Reduce vertical whitespace (top padding) */
+    div[data-testid="board.content.board-wrapper"] {
+        padding-block-start: 0px;
+    }
+
+    /* Column header title row - Reduce vertical whitespace */
+    ._0jFU0VUF4f {
+        height: 20px;
+    }
+    
+    /* Jira card titles -- always expand card vertically to show full title (instead of truncating at 3 lines except during mouse hover); expand horizontal title render area to entire 
+    card width */
+    ._4Gn54Rs0Vi { 
+        --card-summary-line-clamp: none;
+        width: 250px;
+        max-width: 120%;
+    }
+    
+    /* Jira columns -- Gain horizontal real estate by hiding the vertical scrollbar (while still supporting scrolling via mouse wheel). (Has no effect if "Scrolling" is not set to 
+    "Within columns" in the board's View Settings.) */
+    div[data-testid="board.content.cell.scroll-container"] {
+        overflow-y: scroll; /* Ensures vertical scrolling remains active */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* Internet Explorer and legacy Edge */
     }
 }
